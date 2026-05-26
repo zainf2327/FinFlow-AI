@@ -1,0 +1,7 @@
+.env
+dist/
+node_modules/
+supabase/
+test/
+public/demo.gif
+public/demo.mp4

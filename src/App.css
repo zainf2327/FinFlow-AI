@@ -1,0 +1,105 @@
+/* App Layout & Routing Architecture */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #161a36 0%, var(--bg-gradient-start) 40%, var(--bg-gradient-end) 100%);
+}
+
+.main-content {
+  margin-left: 240px; /* Offset fixed sidebar */
+  flex: 1;
+  padding: 32px 40px;
+  min-height: 100vh;
+  width: calc(100% - 240px);
+  overflow-y: auto;
+  transition: all 0.3s ease;
+}
+
+/* Main Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 2fr 1.6fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Column stacks */
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .assistant-col {
+    grid-column: span 2;
+  }
+  
+  .goals-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile Navigation layout adjustments */
+  .mobile-toggle-btn {
+    display: block !important;
+  }
+
+  .sidebar-nav {
+    transform: translateX(-100%);
+  }
+
+  .sidebar-nav.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 80px 16px 24px 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .assistant-col {
+    grid-column: span 1;
+  }
+}
+
+/* Hover glow effect for text links */
+.hover-glow-text:hover {
+  text-shadow: 0 0 8px var(--color-primary-glow);
+  color: var(--color-secondary) !important;
+}
+
+/* Toggle switch transitions */
+.toggle-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.toggle-switch:checked::before {
+  transform: translateX(20px);
+}
